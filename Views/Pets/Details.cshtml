@@ -1,0 +1,26 @@
+@model razaedu.Models.Pet
+
+@{
+    ViewData["Title"] = "Detalles de " + Model.Nombre;
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="row g-0">
+            <div class="col-md-5">
+                <img src="@Model.ImagenUrl" class="img-fluid rounded-start" alt="@Model.Nombre" style="height:100%; object-fit:cover;">
+            </div>
+            <div class="col-md-7">
+                <div class="card-body">
+                    <h2 class="card-title">@Model.Nombre</h2>
+                    <p class="card-text"><strong>Raza:</strong> @Model.Categoria</p>
+                    <p class="card-text"><strong>Edad:</strong> @Model.Edad años</p>
+                    <p class="card-text"><strong>Tamaño:</strong> @Model.Tamaño</p>
+                    <p class="card-text"><strong>Peso:</strong> @Model.Peso kg</p>
+                    <p class="text-muted">Registrado el @Model.CreatedAt.ToString("dd/MM/yyyy")</p>
+                    <a asp-action="Index" class="btn btn-secondary mt-3">⬅ Volver al listado</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

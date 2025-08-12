@@ -1,0 +1,36 @@
+@model IEnumerable<razaedu.Models.Pet>
+
+@{
+    ViewData["Title"] = "Listado de Mascotas";
+}
+
+<h1 class="text-center mt-4">🐾 Listado de Mascotas</h1>
+
+<div class="mb-4 text-center">
+    <a class="btn btn-secondary m-1" asp-action="Index" asp-route-category="all">Todas</a>
+    @foreach (var categoria in Model.Select(m => m.Categoria).Distinct())
+    {
+        <a class="btn btn-outline-primary m-1" asp-action="Index" asp-route-category="@categoria">@categoria</a>
+    }
+</div>
+
+<div class="row">
+    @foreach (var pet in Model)
+    {
+        <div class="col-md-3 mb-4" data-category="@pet.Categoria">
+            <div class="card h-100 shadow-sm">
+                <img src="@pet.ImagenUrl" class="card-img-top" alt="@pet.Nombre" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">@pet.Nombre</h5>
+                    <p class="card-text">
+                        <strong>Raza:</strong> @pet.Categoria <br />
+                        <strong>Edad:</strong> @pet.Edad años <br />
+                        <strong>Tamaño:</strong> @pet.Tamaño <br />
+                        <strong>Peso:</strong> @pet.Peso kg
+                    </p>
+                    <a asp-action="Details" asp-route-id="@pet.Id" class="btn btn-primary btn-sm">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
